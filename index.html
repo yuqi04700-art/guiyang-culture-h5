@@ -4,9 +4,67 @@
 :root{--bg:#10232b;--paper:#f0eee5;--muted:#bdc9c0;--gold:#dfc28b;--green:#789a83}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--paper);font-family:"PingFang SC","Microsoft YaHei",sans-serif}button{font:inherit;cursor:pointer}nav{position:fixed;z-index:9;top:0;width:100%;display:flex;justify-content:space-between;padding:14px 5vw;background:#10232bd9;backdrop-filter:blur(12px);font-size:12px;color:var(--gold);letter-spacing:.15em}.navlinks{display:flex;gap:14px}.navlinks a{color:#e9e7dc;text-decoration:none}header{min-height:100svh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 78%,#8a9b79 0,#3c6656 30%,#1d3c42 62%,#0c1c27 100%)}header:before{content:"";position:absolute;inset:0;background:linear-gradient(#0b192577,transparent 45%,#10232b)}.moon{position:absolute;width:clamp(120px,20vw,230px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff5d7,#d5c59a 60%,#a49470);top:13%;left:calc(50% - 8vw);box-shadow:0 0 80px #ead9ad66}.mountains{position:absolute;bottom:0;width:100%;height:48%;background:#315547;clip-path:polygon(0 48%,12% 25%,25% 52%,42% 8%,57% 53%,72% 20%,88% 50%,100% 26%,100% 100%,0 100%)}.mountains:after{content:"";position:absolute;inset:35% 0 0;background:#183b39;clip-path:polygon(0 35%,18% 0,36% 42%,57% 8%,76% 40%,100% 5%,100% 100%,0 100%)}.hero{position:relative;z-index:2;padding:90px 20px}.eyebrow{font-size:11px;letter-spacing:.45em;color:var(--gold)}h1{font:500 clamp(42px,8vw,86px)/1.25 "Songti SC",serif;letter-spacing:.15em;margin:24px 0}h1 small{display:block;font:14px sans-serif;letter-spacing:.45em;color:#d7e0d4;margin-top:18px}.hero p{line-height:2;color:#e0e7df;font-size:14px}.btn{border:1px solid var(--gold);background:linear-gradient(120deg,#b18d56,#e8d4a4);color:#1b302b;padding:13px 24px;margin-top:20px;letter-spacing:.15em}.section{padding:90px max(6vw,22px);background:linear-gradient(130deg,#172d32,#24443e)}.section:nth-child(odd){background:linear-gradient(130deg,#12252e,#1d383c)}.inner{max-width:1080px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}.num{color:var(--gold);letter-spacing:.3em;font-size:11px}h2{font:500 clamp(30px,4vw,48px) "Songti SC",serif;letter-spacing:.08em;margin:16px 0}.copy{font-size:14px;line-height:2.1;color:var(--muted)}.tags{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.tag{font-size:11px;border:1px solid #ffffff33;padding:7px 10px;color:#d4dfd4}.visual{height:350px;position:relative;overflow:hidden;background:linear-gradient(155deg,#9aa88a,#3c6755 48%,#142d36);border:1px solid #e6d4a044;box-shadow:0 25px 60px #0005}.visual:before{content:"";position:absolute;width:100px;height:100px;border-radius:50%;background:#ead9ad;right:15%;top:14%;box-shadow:0 0 55px #f5dfaa66}.visual:after{content:"";position:absolute;left:-10%;right:-10%;bottom:-5%;height:68%;background:#24483d;clip-path:polygon(0 55%,17% 22%,34% 52%,51% 5%,68% 48%,83% 20%,100% 53%,100% 100%,0 100%)}.visual span{position:absolute;z-index:2;bottom:24px;left:24px;font:22px "Songti SC",serif;letter-spacing:.25em;color:#f2e5c8}.visual em{position:absolute;z-index:2;bottom:10px;right:18px;font-size:9px;color:#d7dfd3;letter-spacing:.2em;font-style:normal}.detail{display:none;border-left:2px solid var(--gold);padding:14px 17px;background:#ffffff0b;color:#d3ded5;font-size:12px;line-height:1.9}.detail.show{display:block}.actions{display:flex;gap:18px;flex-wrap:wrap;margin:20px 0}.textbtn{border:0;border-bottom:1px solid var(--gold);background:none;color:var(--gold);padding:8px 0;font-size:12px}.quiz{text-align:center;padding:75px 20px;background:#14262d}.quizbox{max-width:650px;margin:auto;border:1px solid #ffffff2b;padding:30px}.answers button{margin:8px;padding:10px 18px;background:#ffffff0b;color:white;border:1px solid #ffffff44}.feedback{color:var(--gold);min-height:28px}.ending{text-align:center;padding:100px 20px;background:radial-gradient(ellipse,#496450,#182f35 70%)}.ending p{line-height:2;color:#d1dbd2}footer{text-align:center;padding:22px;color:#91a49a;font-size:10px;line-height:2;background:#0b1920}.progress{position:fixed;z-index:12;top:0;left:0;height:2px;background:var(--gold);width:0}
 @media(max-width:700px){nav{padding:12px 14px}.navlinks{gap:9px}.navlinks a{font-size:10px}.inner{grid-template-columns:1fr;gap:24px}.section{padding:70px 22px}.visual{height:260px}.moon{left:calc(50% - 65px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* V5 cinematic motion + interactive city route */
+.hero:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#d8e4d522 48%,transparent 72%);transform:translateX(-120%);animation:lightSweep 13s ease-in-out infinite}
+.moon{animation:moonFloat 9s ease-in-out infinite}
+.mounta ins{will-change:transform}
+.visual{isolation:isolate;transition:transform .7s ease,filter .7s ease}
+.visual:before{animation:softPulse 7s ease-in-out infinite}
+.visual:after{transform-origin:center bottom;animation:hillBreath 11s ease-in-out infinite alternate}
+.visual:before{z-index:0}
+.visual span,.visual em{z-index:3}
+.visual:focus-within{outline:2px solid var(--gold);outline-offset:4px}
+.section{position:relative;overflow:hidden}
+.section:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background:radial-gradient(ellipse at 80% 12%,#b9d3b022,transparent 48%)}
+.section .inner{position:relative;z-index:1}
+.route{padding:76px 20px;background:linear-gradient(135deg,#0f2028,#1c3939);border-top:1px solid #ffffff16;border-bottom:1px solid #ffffff16}
+.route-wrap{max-width:980px;margin:auto}
+.route-head{text-align:center;margin-bottom:26px}
+.route-head .num{display:block;margin-bottom:12px}
+.route-head p{color:var(--muted);font-size:13px;line-height:1.9}
+.route-board{position:relative;min-height:360px;max-width:820px;margin:auto;border:1px solid #d9c28b55;background:radial-gradient(ellipse at 50% 45%,#55736155,transparent 58%),linear-gradient(140deg,#1b3538,#12272e);overflow:hidden}
+.route-board svg{position:absolute;inset:0;width:100%;height:100%;opacity:.75}
+.route-path{fill:none;stroke:#e1c58e;stroke-width:2.5;stroke-dasharray:7 8;stroke-linecap:round;animation:routeDash 22s linear infinite}
+.route-node{position:absolute;transform:translate(-50%,-50%);border:1px solid #f0d69a;background:#142a2e;color:#f1e3c4;border-radius:30px;padding:9px 13px;font-size:11px;letter-spacing:.08em;box-shadow:0 5px 22px #0007;transition:.25s;white-space:nowrap}
+.route-node:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#e4c68d;margin-right:7px;vertical-align:1px;box-shadow:0 0 10px #e4c68d}
+.route-node:hover,.route-node:focus{background:#dfc28b;color:#172b2b;transform:translate(-50%,-50%) scale(1.07)}
+.route-node.n1{left:18%;top:30%}.route-node.n2{left:72%;top:22%}.route-node.n3{left:54%;top:52%}.route-node.n4{left:25%;top:73%}.route-node.n5{left:76%;top:76%}.route-node.n6{left:49%;top:87%}
+.route-hint{text-align:center;color:#9eb2a6;font-size:11px;margin-top:14px}
+.chapter-index{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:22px auto 0}
+.chapter-index a{font-size:10px;color:#d8dfd4;text-decoration:none;border:1px solid #ffffff2c;padding:7px 10px}
+.chapter-index a:hover{border-color:var(--gold);color:var(--gold)}
+@keyframes lightSweep{0%,55%{transform:translateX(-120%)}80%,100%{transform:translateX(120%)}}
+@keyframes moonFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(13px)}}
+@keyframes softPulse{0%,100%{box-shadow:0 0 35px #f5dfaa33}50%{box-shadow:0 0 75px #f5dfaa88}}
+@keyframes hillBreath{from{transform:scale(1)}to{transform:scale(1.035) translateY(-5px)}}
+@keyframes routeDash{to{stroke-dashoffset:-300}}
+@media(max-width:700px){.route{padding:58px 14px}.route-board{min-height:300px}.route-node{font-size:9px;padding:7px 9px}.route-node.n1{left:20%;top:25%}.route-node.n2{left:72%;top:20%}.route-node.n3{left:53%;top:48%}.route-node.n4{left:24%;top:70%}.route-node.n5{left:76%;top:72%}.route-node.n6{left:50%;top:88%}}
+@media(prefers-reduced-motion:reduce){.hero:after,.moon,.visual:before,.visual:after,.route-path{animation:none!important}}
 </style></head><body><div class="progress" id="progress"></div><nav><b>GUIYANG · GUIZHOU</b><div class="navlinks"><a href="#c1">人文</a><a href="#c3">山水</a><a href="#c5">烟火</a></div></nav>
 <header><div class="moon"></div><div class="mountains"></div><div class="hero"><div class="eyebrow">一座城 · 一方山水 · 一味人间</div><h1>爽爽贵阳<small>遇见多彩贵州</small></h1><p>循着山风与河流，走进筑城的古韵、青绿与烟火。<br>这一次，让我们慢慢认识贵阳。</p><button class="btn" onclick="document.querySelector('#c1').scrollIntoView({behavior:'smooth'})">开启贵阳之旅 ↓</button></div></header>
-<main>
+
+<section class="route" aria-labelledby="route-title">
+ <div class="route-wrap">
+  <div class="route-head"><span class="num">CITY CULTURE ROUTE</span><h2 id="route-title">沿着城市，读懂贵阳</h2><p>点击路线节点，跳转到对应篇章。<br>这是一张文化主题导览示意图，并非精确地理导航地图。</p></div>
+  <div class="route-board">
+   <svg viewBox="0 0 820 360" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M90 105 C180 30 235 160 330 125 S490 35 590 105 S690 220 600 260 S420 320 310 270 S150 310 90 240" class="route-path"/>
+    <path d="M0 180 Q160 130 270 190 T540 185 T820 155" fill="none" stroke="#9fc3ad" stroke-width="18" opacity=".08"/>
+    <path d="M0 180 Q160 130 270 190 T540 185 T820 155" fill="none" stroke="#9fc3ad" stroke-width="1.5" opacity=".38"/>
+    <g fill="#d8c28f" opacity=".16"><circle cx="130" cy="80" r="42"/><circle cx="680" cy="90" r="56"/><circle cx="390" cy="230" r="75"/><circle cx="170" cy="285" r="34"/></g>
+   </svg>
+   <button class="route-node n1" data-go="#c1">甲秀楼 · 城市文脉</button>
+   <button class="route-node n2" data-go="#c2">青岩古镇 · 石巷</button>
+   <button class="route-node n3" data-go="#c3">黔灵山 · 山水</button>
+   <button class="route-node n4" data-go="#c4">民族技艺 · 非遗</button>
+   <button class="route-node n5" data-go="#c5">贵阳味道 · 美食</button>
+   <button class="route-node n6" data-go="#c6">城市新篇 · 当代</button>
+  </div>
+  <div class="route-hint">一张路线图，六个文化入口 · 轻触任一地点开始探索</div>
+  <div class="chapter-index"><a href="#c1">01 人文</a><a href="#c2">02 古镇</a><a href="#c3">03 山水</a><a href="#c4">04 非遗</a><a href="#c5">05 美食</a><a href="#c6">06 城市</a></div>
+ </div>
+</section><main>
 <section class="section" id="c1"><div class="inner"><div><div class="num">01 / CITY MEMORY</div><h2>南明河畔 · 甲秀文脉</h2><p class="copy">临水而立的甲秀楼，是贵阳具有代表性的历史文化地标。楼名取“科甲挺秀”之意，始建于明万历年间。浮玉桥连接两岸，楼、桥、水与城相映，留下筑城文脉的鲜明印记。</p><div class="tags"><span class="tag">甲秀楼</span><span class="tag">南明河</span><span class="tag">城市记忆</span></div><div class="actions"><button class="textbtn" data-detail="d1">文化札记 ＋</button><button class="textbtn" data-speak="甲秀楼位于贵阳市南明河畔，始建于明万历二十六年，也就是公元1598年。甲秀之名，取科甲挺秀之意。">聆听本章 ▷</button></div><div class="detail" id="d1">甲秀楼始建于明万历二十六年（1598年），取“科甲挺秀”之意。现存建筑为清宣统元年（1909年）重建遗存。</div></div><div class="visual"><span>甲　秀　楼</span><em>南明河畔 · 古楼映水</em></div></div></section>
 <section class="section" id="c2"><div class="inner"><div><div class="num">02 / OLD TOWN</div><h2>青岩古镇 · 石巷旧时光</h2><p class="copy">沿着青石板路走进青岩，石墙、城门、院落与街巷共同构成山地古镇的肌理。这里始建于明洪武年间，曾承担军事防御功能，也在漫长岁月中沉淀出多元的人文风貌。</p><div class="tags"><span class="tag">明代古镇</span><span class="tag">石筑街巷</span><span class="tag">多元文化</span></div><div class="actions"><button class="textbtn" data-detail="d2">文化札记 ＋</button><button class="textbtn" data-speak="青岩古镇始建于明洪武十一年，也就是公元1378年。古镇依山就势，以石筑墙、以石铺路，曾承担军事防御功能。">聆听本章 ▷</button></div><div class="detail" id="d2">青岩镇始建于明洪武十一年（1378年），依山就势布局。游览时可关注古城墙、石牌坊、传统民居及历史建筑。</div></div><div class="visual" style="background:linear-gradient(150deg,#b09a78,#665b49 55%,#263d39)"><span>青　岩　古　镇</span><em>石墙深巷 · 岁月留痕</em></div></div></section>
 <section class="section" id="c3"><div class="inner"><div><div class="num">03 / GREEN LAND</div><h2>黔灵山水 · 城中有林</h2><p class="copy">贵阳的山水并不遥远。黔灵山的林木、溪流与湖泊，把自然气息带到城市日常；花溪河畔的湿地与草木，则铺展出舒缓而丰盈的绿色空间。</p><div class="tags"><span class="tag">黔灵山公园</span><span class="tag">花溪湿地</span><span class="tag">喀斯特地貌</span></div><div class="actions"><button class="textbtn" data-detail="d3">文化札记 ＋</button><button class="textbtn" data-speak="黔灵山公园位于贵阳中心城区，山林、湖泊、泉水与人文古迹相互交织。花溪国家城市湿地公园以花溪河为纽带，串联起十里河滩等生态空间。">聆听本章 ▷</button></div><div class="detail" id="d3">黔灵山公园集山、林、泉、湖、洞、寺与动物景观于一体。游览时请勿投喂或挑逗野生猕猴。</div></div><div class="visual" style="background:linear-gradient(155deg,#b5c7a0,#507b60 50%,#183b38)"><span>山　水　贵　阳</span><em>林深见绿 · 溪流入城</em></div></div></section>
@@ -18,4 +76,6 @@
 <footer>《爽爽贵阳·遇见多彩贵州》｜城市文化互动融媒体作品·体验版<br>本版使用原创 CSS/SVG 场景示意，非真实景区摄影；正式传播前请补充授权实景影像、录音配音、音乐及完整来源标注。</footer>
 <script>
 const $=s=>document.querySelector(s);window.addEventListener('scroll',()=>{let h=document.documentElement.scrollHeight-innerHeight;$('#progress').style.width=(h?scrollY/h*100:0)+'%'});document.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>{let d=$('#'+b.dataset.detail);d.classList.toggle('show');b.textContent=d.classList.contains('show')?'收起札记 −':'文化札记 ＋'});document.querySelectorAll('[data-speak]').forEach(b=>b.onclick=()=>{if(!('speechSynthesis'in window)){alert('当前浏览器不支持语音朗读');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(b.dataset.speak);u.lang='zh-CN';u.rate=.92;speechSynthesis.speak(u)});document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>$('#feedback').textContent=b.dataset.answer==='B'?'回答正确！甲秀楼始建于明万历二十六年（1598年）。':'再想一想：甲秀楼始建于明万历二十六年。');
+
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const target=document.querySelector(b.dataset.go);if(target)target.scrollIntoView({behavior:'smooth',block:'start'})}));
 </script></body></html>
