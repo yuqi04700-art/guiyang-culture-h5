@@ -1,18 +1,24 @@
 # 《爽爽贵阳·遇见多彩贵州》H5
 
-这是一个可直接通过 GitHub Pages 托管的静态 H5 城市文化互动作品。
+城市文化互动融媒体作品，适配手机与桌面浏览器。
 
-## 文件
-- `index.html`：H5 主页面，含六个文化章节、章节札记、浏览进度、浏览器中文语音朗读和文化问答。
-- `qr-generator.html`：部署后输入正式 HTTPS 网址，生成并下载 PNG 二维码。
-- `assets/README-影像素材清单.txt`：后续补充实景摄影素材的命名与授权要求。
+## 页面功能
+- 贵阳城市文化六大主题：甲秀楼、青岩古镇、黔灵山水、民族传统技艺、特色美食、城市发展。
+- 新增「城市文化路线」交互导览：点击六个文化节点跳转对应章节。此图为主题导览示意，不是精确地理导航地图。
+- 章节文化札记展开/收起。
+- 浏览器中文语音朗读（Web Speech API，依赖设备/浏览器可用语音）。
+- 甲秀楼历史知识互动问答。
+- 页面滚动进度与轻量 CSS 动态效果，并尊重系统减少动态效果设置。
+- 二维码生成工具：`qr-generator.html`。
 
-## 发布方式
-1. 在仓库 Settings → Pages。
-2. Build and deployment 选择 Deploy from a branch。
-3. Branch 选择 `main`，目录选择 `/(root)`，保存。
-4. 等待 GitHub Pages 发布完成，访问地址通常为 `https://yuqi04700-art.github.io/guiyang-culture-h5/`。
-5. 打开 `https://yuqi04700-art.github.io/guiyang-culture-h5/qr-generator.html`，输入正式站点地址生成二维码。
+## 在线访问
+https://yuqi04700-art.github.io/guiyang-culture-h5/
 
-## 重要说明
-当前章节视觉为原创 CSS/SVG 氛围示意，不是真实景区摄影；语音为浏览器内置 TTS，不是专业录音旁白。正式公开传播前，应补充已获授权的实景照片、专业旁白与有使用权的背景音乐，并完善来源、作者、授权范围及制作署名。
+二维码工具：
+https://yuqi04700-art.github.io/guiyang-culture-h5/qr-generator.html
+
+## 发布
+仓库 Settings → Pages → Deploy from a branch → main → /(root)。
+
+## 作品素材与准确性说明
+当前场景视觉为原创 CSS/SVG 氛围插画，不是贵阳实景摄影或真实航拍；页面旁白为浏览器语音合成，不是专业录音；未嵌入正式背景音乐。正式参赛或公开传播前，应补充已获授权的景区实拍照片/视频、专业配音和有公开传播权的音乐，并记录作者、来源、许可范围和署名方式。涉及历史、景区等级和城市发展数据时，应以主管部门或景区最新官方资料复核。
