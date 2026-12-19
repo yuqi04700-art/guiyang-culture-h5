@@ -77,6 +77,18 @@
 .film-modal-close{position:absolute;right:0;top:-42px;border:1px solid #ffffff66;background:#172b2f;color:#fff;padding:8px 14px}
 .film-modal-note{font-size:10px;color:#9eafa5;line-height:1.7;margin-top:10px}
 body.film-open{overflow:hidden}
+
+.film-trigger{display:none;border:1px solid #d9c28b;background:#dfc28b;color:#172b29;padding:10px 14px;font-size:11px;letter-spacing:.08em}
+.film-trigger.ready{display:inline-flex;align-items:center;gap:8px}
+.film-trigger:before{content:"▶";font-size:10px}
+.film-modal{position:fixed;inset:0;z-index:100;background:#061116ed;display:none;align-items:center;justify-content:center;padding:18px}
+.film-modal.open{display:flex}
+.film-modal-inner{width:min(100%,1000px);position:relative}
+.film-modal video{display:block;width:100%;max-height:78vh;background:#000;object-fit:contain}
+.film-modal-title{color:#e6d2a6;font:20px "Songti SC",serif;margin:0 0 12px;letter-spacing:.08em}
+.film-modal-close{position:absolute;right:0;top:-42px;border:1px solid #ffffff66;background:#172b2f;color:#fff;padding:8px 14px}
+.film-modal-note{font-size:10px;color:#9eafa5;line-height:1.7;margin-top:10px}
+body.film-open{overflow:hidden}
 </style></head><body><div class="progress" id="progress"></div><nav><b>GUIYANG · GUIZHOU</b><div class="navlinks"><a href="#c1">人文</a><a href="#c3">山水</a><a href="#c5">烟火</a></div></nav>
 <header><div class="moon"></div><div class="mountains"></div><div class="hero"><div class="eyebrow">一座城 · 一方山水 · 一味人间</div><h1>爽爽贵阳<small>遇见多彩贵州</small></h1><p>循着山风与河流，走进筑城的古韵、青绿与烟火。<br>这一次，让我们慢慢认识贵阳。</p><button class="btn" onclick="document.querySelector('#c1').scrollIntoView({behavior:'smooth'})">开启贵阳之旅 ↓</button></div></header>
 
@@ -167,6 +179,20 @@ filmAssets.forEach(async item=>{
   actions.appendChild(button);
  }catch(error){/* Optional media: keep the chapter clean if offline or unavailable. */}
 });
+
+const filmAssets=[
+{id:'c1',file:'assets/film-01-jiaxiu.mp4',title:'南明河畔 · 甲秀文脉',poster:'assets/jiaxiu.jpg'},
+{id:'c2',file:'assets/film-02-qingyan.mp4',title:'青岩古镇 · 石巷旧时光',poster:'assets/qingyan.jpg'},
+{id:'c3',file:'assets/film-03-qianlingshan.mp4',title:'黔灵山水 · 城中有林',poster:'assets/qianlingshan.jpg'},
+{id:'c4',file:'assets/film-04-culture.mp4',title:'多彩贵州 · 指尖上的传承',poster:'assets/ethnic-craft.jpg'},
+{id:'c5',file:'assets/film-05-food.mp4',title:'街巷烟火 · 舌尖上的贵阳',poster:'assets/guiyang-food.jpg'},
+{id:'c6',file:'assets/film-06-city.mp4',title:'古今交汇 · 城市新日常',poster:'assets/guiyang-city.jpg'}];
+const filmModal=$('#film-modal'),filmVideo=$('#film-video'),filmTitle=$('#film-title');
+function closeFilm(){filmVideo.pause();filmVideo.removeAttribute('src');filmVideo.load();filmModal.classList.remove('open');document.body.classList.remove('film-open')}
+$('#film-close').addEventListener('click',closeFilm);
+filmModal.addEventListener('click',e=>{if(e.target===filmModal)closeFilm()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&filmModal.classList.contains('open'))closeFilm()});
+filmAssets.forEach(async item=>{const section=$('#'+item.id);if(!section)return;try{const response=await fetch(item.file,{method:'HEAD',cache:'no-store'});if(!response.ok)return;const actions=section.querySelector('.actions');if(!actions)return;const button=document.createElement('button');button.className='film-trigger ready';button.type='button';button.textContent='观看本章影像';button.addEventListener('click',()=>{filmTitle.textContent=item.title;filmVideo.poster=item.poster;filmVideo.src=item.file;filmModal.classList.add('open');document.body.classList.add('film-open');filmVideo.play().catch(()=>{})});actions.appendChild(button)}catch(error){}});
 </script><div class="film-modal" id="film-modal" role="dialog" aria-modal="true" aria-label="章节影像播放器">
  <div class="film-modal-inner">
   <button class="film-modal-close" id="film-close">关闭 ✕</button>
@@ -174,4 +200,4 @@ filmAssets.forEach(async item=>{
   <video id="film-video" controls playsinline preload="metadata"></video>
   <div class="film-modal-note">影像仅在用户主动点击后播放。请确保上传的影片及配乐已取得公开传播授权。</div>
  </div>
-</div></body></html>
+</div><div class="film-modal" id="film-modal" role="dialog" aria-modal="true" aria-label="章节影像播放器"><div class="film-modal-inner"><button class="film-modal-close" id="film-close">关闭 ✕</button><h3 class="film-modal-title" id="film-title">贵阳章节影像</h3><video id="film-video" controls playsinline preload="metadata"></video><div class="film-modal-note">影像仅在用户主动点击后播放。请确保上传的影片及配乐已取得公开传播授权。</div></div></div></body></html>
