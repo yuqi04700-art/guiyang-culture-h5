@@ -41,6 +41,19 @@
 @keyframes routeDash{to{stroke-dashoffset:-300}}
 @media(max-width:700px){.route{padding:58px 14px}.route-board{min-height:300px}.route-node{font-size:9px;padding:7px 9px}.route-node.n1{left:20%;top:25%}.route-node.n2{left:72%;top:20%}.route-node.n3{left:53%;top:48%}.route-node.n4{left:24%;top:70%}.route-node.n5{left:76%;top:72%}.route-node.n6{left:50%;top:88%}}
 @media(prefers-reduced-motion:reduce){.hero:after,.moon,.visual:before,.visual:after,.route-path{animation:none!important}}
+
+/* Narration control dock — browser TTS, no prerecorded voice file */
+.narration-dock{position:fixed;z-index:20;left:50%;bottom:16px;transform:translateX(-50%);width:min(620px,calc(100% - 28px));display:flex;align-items:center;gap:10px;padding:11px 14px;background:#0d1c22ed;border:1px solid #d9c28b66;box-shadow:0 12px 36px #0008;backdrop-filter:blur(16px);border-radius:5px}
+.narration-dock .nd-copy{min-width:0;flex:1}
+.narration-dock strong{display:block;color:#e6d2a6;font-size:11px;letter-spacing:.1em;font-weight:500}
+.narration-dock small{display:block;color:#b8c8be;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}
+.narration-dock button{border:1px solid #ffffff38;background:#ffffff0b;color:#e8e8dc;padding:8px 10px;font-size:11px;min-width:40px}
+.narration-dock button.primary{background:#dfc28b;color:#192b29;border-color:#dfc28b}
+.narration-dock button:disabled{opacity:.35;cursor:not-allowed}
+.nd-progress{height:2px;background:#ffffff22;margin-top:7px;overflow:hidden}
+.nd-progress span{display:block;height:100%;width:0;background:#dfc28b;transition:width .2s}
+@media(max-width:520px){.narration-dock{bottom:8px;gap:6px;padding:9px}.narration-dock button{padding:8px 7px;min-width:34px}.narration-dock strong{font-size:10px}.narration-dock small{max-width:130px}}
+@media(prefers-reduced-motion:reduce){.nd-progress span{transition:none}}
 </style></head><body><div class="progress" id="progress"></div><nav><b>GUIYANG · GUIZHOU</b><div class="navlinks"><a href="#c1">人文</a><a href="#c3">山水</a><a href="#c5">烟火</a></div></nav>
 <header><div class="moon"></div><div class="mountains"></div><div class="hero"><div class="eyebrow">一座城 · 一方山水 · 一味人间</div><h1>爽爽贵阳<small>遇见多彩贵州</small></h1><p>循着山风与河流，走进筑城的古韵、青绿与烟火。<br>这一次，让我们慢慢认识贵阳。</p><button class="btn" onclick="document.querySelector('#c1').scrollIntoView({behavior:'smooth'})">开启贵阳之旅 ↓</button></div></header>
 
@@ -75,7 +88,23 @@
 <section class="ending"><div class="eyebrow">THE END · AND A NEW BEGINNING</div><h2>遇见贵阳</h2><p>一座城，一段历史，一方山水，一味人间烟火。<br>愿你带着好奇而来，带着故事离开。</p><button class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">重走贵阳之旅 ↑</button></section></main>
 <footer>《爽爽贵阳·遇见多彩贵州》｜城市文化互动融媒体作品·体验版<br>本版使用原创 CSS/SVG 场景示意，非真实景区摄影；正式传播前请补充授权实景影像、录音配音、音乐及完整来源标注。</footer>
 <script>
-const $=s=>document.querySelector(s);window.addEventListener('scroll',()=>{let h=document.documentElement.scrollHeight-innerHeight;$('#progress').style.width=(h?scrollY/h*100:0)+'%'});document.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>{let d=$('#'+b.dataset.detail);d.classList.toggle('show');b.textContent=d.classList.contains('show')?'收起札记 −':'文化札记 ＋'});document.querySelectorAll('[data-speak]').forEach(b=>b.onclick=()=>{if(!('speechSynthesis'in window)){alert('当前浏览器不支持语音朗读');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(b.dataset.speak);u.lang='zh-CN';u.rate=.92;speechSynthesis.speak(u)});document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>$('#feedback').textContent=b.dataset.answer==='B'?'回答正确！甲秀楼始建于明万历二十六年（1598年）。':'再想一想：甲秀楼始建于明万历二十六年。');
+const $=s=>document.querySelector(s);window.addEventListener('scroll',()=>{let h=document.documentElement.scrollHeight-innerHeight;$('#progress').style.width=(h?scrollY/h*100:0)+'%'});document.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>{let d=$('#'+b.dataset.detail);d.classList.toggle('show');b.textContent=d.classList.contains('show')?'收起札记 −':'文化札记 ＋'});const tourSections=[...document.querySelectorAll('.section[id^="c"]')].map((s)=>({id:s.id,title:s.querySelector('h2')?.textContent||s.id,text:s.querySelector('[data-speak]')?.dataset.speak||s.querySelector('.copy')?.textContent||''})).filter(x=>x.text);
+let tourIndex=0,tourPlaying=false;
+const ndStatus=$('#nd-status'),ndPlay=$('#nd-play'),ndPrev=$('#nd-prev'),ndNext=$('#nd-next'),ndProgress=$('#nd-progress');
+function updateTourUI(){ndStatus.textContent=(tourPlaying?'正在朗读：':'待播放：')+(tourSections[tourIndex]?.title||'导览结束');ndPrev.disabled=tourIndex<=0;ndNext.disabled=tourIndex>=tourSections.length-1;ndPlay.textContent=tourPlaying?'Ⅱ 暂停':'▶ 全程';ndProgress.style.width=((tourIndex+1)/tourSections.length*100)+'%'}
+function sayTourChapter(index,continueTour=true){if(!('speechSynthesis'in window)){ndStatus.textContent='当前浏览器不支持中文语音朗读';return}if(index<0||index>=tourSections.length){tourPlaying=false;tourIndex=Math.max(0,tourSections.length-1);speechSynthesis.cancel();ndStatus.textContent='导览已结束，感谢聆听';ndPlay.textContent='▶ 重播';return}tourIndex=index;tourPlaying=continueTour;speechSynthesis.cancel();const item=tourSections[index];const u=new SpeechSynthesisUtterance(item.title+'。'+item.text);u.lang='zh-CN';u.rate=.9;u.pitch=1;u.onend=()=>{if(tourPlaying){if(tourIndex<tourSections.length-1)sayTourChapter(tourIndex+1,true);else{tourPlaying=false;updateTourUI();ndStatus.textContent='全程导览结束，感谢聆听'}}};u.onerror=()=>{tourPlaying=false;updateTourUI();ndStatus.textContent='语音播放未能完成，请重试'};updateTourUI();speechSynthesis.speak(u)}
+ndPlay.onclick=()=>{if(!('speechSynthesis'in window)){ndStatus.textContent='当前浏览器不支持语音朗读';return}if(speechSynthesis.speaking&&!speechSynthesis.paused){speechSynthesis.pause();tourPlaying=false;ndPlay.textContent='▶ 继续';ndStatus.textContent='旁白已暂停';return}if(speechSynthesis.paused){tourPlaying=true;speechSynthesis.resume();ndPlay.textContent='Ⅱ 暂停';ndStatus.textContent='继续朗读：'+tourSections[tourIndex].title;return}if(!tourPlaying&&ndPlay.textContent.includes('重播'))tourIndex=0;sayTourChapter(tourIndex,true)};
+ndPrev.onclick=()=>sayTourChapter(Math.max(0,tourIndex-1),true);
+ndNext.onclick=()=>sayTourChapter(Math.min(tourSections.length-1,tourIndex+1),true);
+$('#nd-stop').onclick=()=>{if('speechSynthesis'in window)speechSynthesis.cancel();tourPlaying=false;tourIndex=0;updateTourUI();ndStatus.textContent='已停止 · 点击「全程」重新开始'};
+document.querySelectorAll('[data-speak]').forEach(b=>b.onclick=()=>{const section=b.closest('.section');const i=tourSections.findIndex(x=>x.id===section?.id);if(i>=0)sayTourChapter(i,false)});
+updateTourUI();document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>$('#feedback').textContent=b.dataset.answer==='B'?'回答正确！甲秀楼始建于明万历二十六年（1598年）。':'再想一想：甲秀楼始建于明万历二十六年。');
 
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const target=document.querySelector(b.dataset.go);if(target)target.scrollIntoView({behavior:'smooth',block:'start'})}));
-</script></body></html>
+</script><aside class="narration-dock" aria-label="中文旁白播放控制">
+ <div class="nd-copy"><strong>贵阳文化 · 导览旁白</strong><small id="nd-status" aria-live="polite">浏览器语音体验版 · 点击开始全程导览</small><div class="nd-progress"><span id="nd-progress"></span></div></div>
+ <button id="nd-prev" aria-label="上一章" disabled>上一章</button>
+ <button id="nd-play" class="primary">▶ 全程</button>
+ <button id="nd-next" aria-label="下一章" disabled>下一章</button>
+ <button id="nd-stop" aria-label="停止旁白">■</button>
+</aside></body></html>
